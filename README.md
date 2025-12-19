@@ -110,7 +110,7 @@ $database = 'secure_messages';
 - 配置正确的文件权限
 
 5. **访问系统**
-打开浏览器访问：`http://yourdomain.com`
+打开浏览器访问：`https://bar.tengxiangtech.com`
 
 ## 🔧 配置说明
 
@@ -189,13 +189,7 @@ GET /view_message.php?id=消息ID
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 打开 Pull Request
 
-### 报告问题
-请在 [Issues](https://gitee.com/yourusername/secure-message-system/issues) 中报告问题，包括：
-- 详细的问题描述
-- 复现步骤
-- 预期行为
-- 实际行为
-- 环境信息
+
 
 ### 功能建议
 欢迎提出新功能建议，请在 Issues 中使用 "Feature Request" 标签。
