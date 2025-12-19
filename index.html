@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阅后即焚 - 私密消息分享</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 页面加载动画 -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p>加载中...</p>
+        </div>
+    </div>
+
+    <div class="app hidden">
+        <div class="container">
+            <header>
+                <div class="logo">
+                    <i class="fas fa-burn"></i>
+                    <h1>阅后即焚</h1>
+                </div>
+                <p class="subtitle">发送私密消息，查看后自动销毁</p>
+            </header>
+
+            <main>
+                <section id="create-message">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>创建一条私密消息</h2>
+                            <div class="message-options">
+                                <label class="option-label">
+                                    <input type="checkbox" id="encrypt-option">
+                                    <i class="fas fa-lock"></i> 加密消息
+                                </label>
+                                <div class="expiry-option">
+                                    <label for="expiry-time">自动销毁时间：</label>
+                                    <select id="expiry-time">
+                                        <option value="60">60秒</option>
+                                        <option value="300">5分钟</option>
+                                        <option value="1800">30分钟</option>
+                                        <option value="3600">1小时</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <textarea id="message-input" placeholder="在这里输入你的消息..." maxlength="1000"></textarea>
+                        <div class="char-count"><span id="char-count">0</span>/1000</div>
+                        <div class="message-actions">
+                            <button id="generate-link-btn" class="btn btn-primary">
+                                <i class="fas fa-link"></i> 生成链接
+                            </button>
+                            <button id="save-draft-btn" class="btn btn-secondary">
+                                <i class="fas fa-save"></i> 保存草稿
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="link-container" class="hidden card">
+                        <div class="card-header">
+                            <h2>你的专属链接</h2>
+                            <span class="link-expiry">有效期：<span id="link-expiry-time">7天</span></span>
+                        </div>
+                        <p class="info-text">复制此链接并分享给接收者，他们查看后消息将自动销毁。</p>
+                        <div class="link-box">
+                            <input type="text" id="generated-link" readonly>
+                            <div class="link-actions">
+                                <button id="copy-link-btn" class="btn btn-secondary">
+                                    <i class="fas fa-copy"></i> 复制
+                                </button>
+                                <button id="share-link-btn" class="btn btn-secondary">
+                                    <i class="fas fa-share-alt"></i> 分享
+                                </button>
+                            </div>
+                        </div>
+                        <div class="share-options hidden" id="share-options">
+                            <p class="share-title">选择分享方式：</p>
+                            <div class="share-buttons">
+                                <button class="share-btn wechat" data-platform="wechat">
+                                    <i class="fab fa-weixin"></i> 微信
+                                </button>
+                                <button class="share-btn weibo" data-platform="weibo">
+                                    <i class="fab fa-weibo"></i> 微博
+                                </button>
+                                <button class="share-btn qq" data-platform="qq">
+                                    <i class="fab fa-qq"></i> QQ
+                                </button>
+                                <button class="share-btn email" data-platform="email">
+                                    <i class="fas fa-envelope"></i> 邮件
+                                </button>
+                            </div>
+                        </div>
+                        <button id="new-message-btn" class="btn btn-outline">
+                            <i class="fas fa-plus"></i> 创建新消息
+                        </button>
+                    </div>
+                </section>
+
+                <section id="drafts-section" class="hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>我的草稿</h2>
+                            <button id="back-to-create" class="btn btn-text">
+                                <i class="fas fa-arrow-left"></i> 返回创建
+                            </button>
+                        </div>
+                        <div id="drafts-list" class="drafts-list">
+                            <!-- 草稿列表将在这里动态生成 -->
+                        </div>
+                    </div>
+                </section>
+
+                <section id="instructions">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>如何使用</h2>
+                            <button class="toggle-instructions">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="instructions-content">
+                            <ol>
+                                <li>在上方输入框中编写你的私密消息</li>
+                                <li>选择是否加密消息和自动销毁时间</li>
+                                <li>点击"生成链接"按钮创建一个唯一的访问链接</li>
+                                <li>复制该链接并通过任意方式分享给接收者</li>
+                                <li>接收者打开链接后，将看到消息内容和一个倒计时</li>
+                                <li>倒计时结束或接收者手动销毁后，消息将永久消失</li>
+                            </ol>
+                            <div class="security-tips">
+                                <h3><i class="fas fa-shield-alt"></i> 安全提示</h3>
+                                <ul>
+                                    <li>请勿在消息中包含敏感个人信息或银行卡密码等重要数据</li>
+                                    <li>消息链接仅在7天内有效，请及时分享</li>
+                                    <li>加密消息提供额外安全保障，但请确保接收者知道解密方法</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" id="view-drafts-link"><i class="fas fa-file-alt"></i> 我的草稿</a>
+                    <a href="#" id="theme-toggle"><i class="fas fa-moon"></i> 深色模式</a>
+                    <a href="#" target="_blank"><i class="fas fa-question-circle"></i> 帮助中心</a>
+                </div>
+                <p>&copy; 2025 阅后即焚. 保护你的隐私.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 分享弹窗 -->
+    <div id="share-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>分享到 <span id="share-platform">微信</span></h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="share-qr-code" class="qr-code-container hidden">
+                    <img id="qr-code-img" src="" alt="分享二维码">
+                    <p>扫描二维码分享</p>
+                </div>
+                <div id="share-link-container" class="hidden">
+                    <p>复制以下链接进行分享：</p>
+                    <div class="link-box">
+                        <input type="text" id="share-link-input" readonly>
+                        <button id="copy-share-link" class="btn btn-secondary">复制</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知组件 -->
+    <div id="notification" class="notification hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
