@@ -71,8 +71,8 @@
 
 1. **克隆项目**
 ```bash
-git clone https://gitee.com/yourusername/secure-message-system.git
-cd secure-message-system
+git clone https://gitee.com/yrCode/bar.git
+cd bar
 ```
 
 2. **配置数据库**
@@ -110,7 +110,7 @@ $database = 'secure_messages';
 - 配置正确的文件权限
 
 5. **访问系统**
-打开浏览器访问：`https://bar.tengxiangtech.com`
+打开浏览器访问：`[https://bar.tengxiangtech.com](https://bar.tengxiangtech.com)`
 
 ## 🔧 配置说明
 
@@ -207,9 +207,9 @@ GET /view_message.php?id=消息ID
 
 ## 📞 联系方式
 
-- **项目地址**：[https://gitee.com/yourusername/secure-message-system](https://gitee.com/yourusername/secure-message-system)
+- **项目地址**：[https://gitee.com/yrCode/bar.git](https://gitee.com/yrCode/bar.git)
 - **在线体验**：[https://bar.tengxiangtech.com](https://bar.tengxiangtech.com)
-- **问题反馈**：[https://gitee.com/yourusername/secure-message-system/issues](https://gitee.com/yourusername/secure-message-system/issues)
+- **问题反馈**：[https://gitee.com/yrCode/bar/issues](https://gitee.com/yrCode/bar/issues)
 
 ## 🙏 致谢
 
